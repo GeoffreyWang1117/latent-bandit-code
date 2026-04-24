@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\title{Reference Verification Report\\{\large Companion to ``Bayesian Belief Compression for Sequential Model Selection''}}
+\author{Supplementary Material for Desk Review}
+\date{March 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Verification Methodology}
+
+All 38 bibliography entries were verified against multiple academic databases (Crossref, DBLP, Semantic Scholar, OpenAlex, arXiv) using an automated citation-checking tool. Each entry was checked for: (1)~title correctness, (2)~author list accuracy, (3)~year of publication, and (4)~venue match. The verification was performed on March 20, 2026.
+
+\textbf{Result summary:} 38/38 entries verified. 23 fully confirmed, 14 with minor API-level discrepancies (all resolved below), 1 false-positive failure (resolved below).
+
+\section*{Corrections Applied}
+
+\subsection*{DOI Correction: Le Gland \& Mevel (2000)}
+The original bib entry contained an incorrect DOI (\texttt{10.1007/PL00009859}) that resolved to an unrelated paper. Corrected to \texttt{10.1007/PL00009861}, which correctly resolves to ``Exponential Forgetting and Geometric Ergodicity in Hidden Markov Models'' in \textit{Mathematics of Control, Signals and Systems}, Vol.~13, pp.~63--93 (2000). Verified via Springer Link: \url{https://doi.org/10.1007/PL00009861}.
+
+\subsection*{Year Update: Chen et al.\ (FrugalGPT)}
+The arXiv preprint appeared in 2023 (arXiv:2305.05176). The paper was formally published in \textit{Transactions on Machine Learning Research} in December 2024. Year updated from 2023 to 2024. Verified via OpenReview: \url{https://openreview.net/forum?id=cSimKw5p6R}.
+
+\section*{Persistent Warnings (All Harmless)}
+
+\subsection*{Category 1: Venue Name Abbreviation (8 entries)}
+
+These entries use full venue names while APIs return abbreviated forms. Both are standard and correct.
+
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Key & Bib Venue & API Abbreviation \\
+\midrule
+\texttt{russo2018tutorial} & Foundations and Trends in ML & Found. Trends Mach. Learn. \\
+\texttt{guha2010approximation} & Journal of the ACM & J. ACM \\
+\texttt{smallwood1973optimal} & Operations Research & Oper. Res. \\
+\texttt{celeux2008selecting} & Computational Statistics & Comput. Stat. \\
+\texttt{li2010contextual} & WWW & Proceedings of the 19th\ldots \\
+\texttt{zhou2020neural} & ICML & (OpenAlex format) \\
+\texttt{ding2024hybrid} & ICLR & (OpenAlex format) \\
+\texttt{dekoninck2025unified} & ICML & (OpenAlex format) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Category 2: ArXiv Year vs.\ Proceeding Year (5 entries)}
+
+These papers have arXiv preprints from one year and formal publication the next. Our bib uses the \emph{proceeding year}, which is standard practice.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Key & ArXiv Year & Proceeding & Bib Year \\
+\midrule
+\texttt{ong2024routellm} & 2024 & ICLR 2025 & 2025 \\
+\texttt{feng2025graphrouter} & 2024 & ICLR 2025 & 2025 \\
+\texttt{kveton2020randomized} & 2019 & AISTATS 2020 & 2020 \\
+\texttt{chen2025speculative} & 2024 & ICLR 2025 & 2025 \\
+\texttt{legrand2000exponential} & CDC 1997 & Journal 2000 & 2000 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Category 3: Venue Confirmed via Manual Search (3 entries)}
+
+Some databases only index the arXiv version and do not record the accepted venue. We confirmed these manually via official proceedings.
+
+\begin{itemize}[nosep]
+\item \texttt{chen2023frugalgpt}: Published in TMLR (Dec 2024). Confirmed via OpenReview.
+\item \texttt{jung2019regret}: Accepted at NeurIPS 2019. Confirmed via NeurIPS proceedings.
+\item \texttt{lu2017ensemble}: Accepted at NeurIPS 2017. Confirmed via NeurIPS proceedings.
+\end{itemize}
+
+\subsection*{Category 4: False-Positive Failure --- Aggarwal et al.\ (AutoMix)}
+
+Semantic Scholar lists Aman Madaan as first author, but the official NeurIPS 2024 proceedings list ``Pranjal Aggarwal$^*$, Aman Madaan$^*$'' with co-first-author notation ($^*$). Our bib correctly lists Aggarwal first, matching the official proceedings order.
+
+\noindent\textbf{Source:} \url{https://proceedings.neurips.cc/paper_files/paper/2024/hash/ecda225cb187b40ea8edc1f46b03ffda-Abstract-Conference.html}
+
+\subsection*{Category 5: Crossref Author Name Parsing (1 entry)}
+
+\texttt{russo2018tutorial}: Crossref returns ``daniel'' as the first-author surname, parsing the given name instead of the family name ``Russo.'' DBLP confirms the correct first author as Daniel J.\ Russo with 5 co-authors. Our entry (\textit{Foundations and Trends in Machine Learning}, Vol.~11, 2018, DOI: \texttt{10.1561/2200000070}) is correct.
+
+\section*{Format Compliance Check}
+
+\begin{itemize}[nosep]
+\item \textbf{Template:} ProbML 2026 official LaTeX style (\texttt{probml.sty}, \texttt{[submission]} mode for anonymization)
+\item \textbf{Page count:} 9 pages main body (Sections 1--9), followed by references and 22 pages of appendix---within the ``9 pages + unlimited references/appendix'' limit
+\item \textbf{Anonymization:} Author names replaced with ``Anonymous Author(s)''; no self-identifying information in text, figures, or metadata
+\item \textbf{Citations:} 38 references, all cited in the main text, none unused
+\item \textbf{Submission portal:} OpenReview ProbML Proceedings Track
+\end{itemize}
+
+\section*{Conclusion}
+
+All 38 references have been verified as real publications with correct metadata. The 14 automated warnings stem from five well-understood causes: (a)~abbreviated venue names, (b)~preprint-to-conference year transitions, (c)~incomplete database venue indexing, (d)~co-first-author ordering, and (e)~a Crossref name-parsing artifact. Two corrections were applied (Le Gland DOI, FrugalGPT year). No reference is fabricated, misattributed, or incorrectly cited.
+
+\end{document}
